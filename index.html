@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BTC Founder App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<!-- Lottie -->
+<script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
+
+<!-- Anime.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+<style>
+*{box-sizing:border-box;font-family:Poppins}
+body{
+  margin:0;
+  background:linear-gradient(135deg,#050505,#0f2027);
+  color:#fff;
+}
+.app{
+  max-width:420px;
+  margin:auto;
+  min-height:100vh;
+  padding:20px;
+}
+.card{
+  background:rgba(255,255,255,0.08);
+  border-radius:20px;
+  padding:20px;
+  margin-bottom:15px;
+  box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+h2{text-align:center;margin:5px 0}
+input,button{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:none;
+  margin-top:10px;
+  font-size:16px;
+}
+input{background:#000;color:#fff}
+button{
+  background:linear-gradient(45deg,#f7971e,#ffd200);
+  font-weight:600;
+}
+.hidden{display:none}
+.balance{text-align:center;font-size:22px}
+.status{text-align:center;font-size:14px;opacity:.8}
+
+/* Mining Animation */
+#miner{
+  width:160px;
+  margin:15px auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash" style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:999">
+  <div id="splashAnim" style="width:220px"></div>
+</div>
+
+<div class="app hidden" id="mainApp">
+
+<!-- LOGIN -->
+<div class="card" id="login">
+  <h2>🔐 Enter Mining Key</h2>
+  <input id="key" placeholder="Enter Key">
+  <button onclick="unlock()">Unlock App</button>
+  <p style="text-align:center;font-size:13px">
+    Need Key?<br>
+    <a href="https://t.me/CryptoMinerApp10" target="_blank" style="color:#00eaff">Telegram Contact</a>
+  </p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="card hidden" id="dash">
+  <h2>⛏ BTC Founder</h2>
+
+  <div id="miner"></div>
+
+  <div class="balance">
+    <span id="btc">0.00000000</span> BTC
+  </div>
+  <div class="status" id="mineStatus">Idle</div>
+
+  <button onclick="startMining()">Start Mining</button>
+</div>
+
+<!-- WITHDRAW -->
+<div class="card hidden" id="withdraw">
+  <h2>💸 Withdraw</h2>
+  <input id="wallet" placeholder="BTC Wallet Address">
+  <button onclick="withdrawBTC()">Withdraw</button>
+  <div class="status" id="wdStatus"></div>
+</div>
+
+</div>
+
+<script>
+/* SPLASH LOTTIE */
+lottie.loadAnimation({
+  container: document.getElementById('splashAnim'),
+  renderer: 'svg',
+  loop: true,
+  autoplay: true,
+  path: 'https://assets9.lottiefiles.com/packages/lf20_jcikwtux.json'
+});
+
+setTimeout(()=>{
+  document.getElementById("splash").style.display="none";
+  document.getElementById("mainApp").classList.remove("hidden");
+  anime({
+    targets:'#mainApp',
+    opacity:[0,1],
+    translateY:[40,0],
+    duration:1200,
+    easing:'easeOutExpo'
+  });
+},3500);
+
+/* VARIABLES */
+let bal=0, mining=false;
+
+/* UNLOCK */
+function unlock(){
+  if(key.value==="Yvonne Jenkins123"){
+    login.classList.add("hidden");
+    dash.classList.remove("hidden");
+    withdraw.classList.remove("hidden");
+  }else alert("Invalid Key");
+}
+
+/* MINER ANIMATION */
+const minerAnim = lottie.loadAnimation({
+  container: document.getElementById('miner'),
+  renderer: 'svg',
+  loop: true,
+  autoplay: false,
+  path: 'https://assets10.lottiefiles.com/packages/lf20_qp1q7mct.json'
+});
+
+/* START MINING */
+function startMining(){
+  if(mining) return;
+  mining=true;
+  mineStatus.innerText="Mining in progress...";
+  minerAnim.play();
+
+  anime({
+    targets:'#miner',
+    rotate:360,
+    duration:4000,
+    loop:true,
+    easing:'linear'
+  });
+
+  setInterval(()=>{
+    let reward=Math.random()*0.0000003;
+    bal+=reward;
+    btc.innerText=bal.toFixed(8);
+  },5000);
+}
+
+/* WITHDRAW */
+function withdrawBTC(){
+  if(bal<0.0001) return alert("Minimum 0.0001 BTC");
+  wdStatus.innerText="Processing...";
+  setTimeout(()=>{
+    wdStatus.innerText="Withdrawal Successful (Simulation)";
+    bal=0;
+    btc.innerText="0.00000000";
+  },3000);
+}
+</script>
+</body>
+</html>
